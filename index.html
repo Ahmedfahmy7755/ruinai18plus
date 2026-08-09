@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Numbers Web Exam</title>
+    <meta name="description" content="An interactive, premium math exam application on complex numbers with dynamic questions, detailed explanations, and visual score analytics.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS for LaTeX math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- KaTeX JS files (defer to prevent blocking) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">i</span>
+                    <div>
+                        <h2>Complex Numbers</h2>
+                        <p>Web Examination</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Stats Summary -->
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-val" id="stats-score">0 / 100</span>
+                    <span class="stat-label">Total Points</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val" id="stats-progress">0%</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="global-progress"></div>
+            </div>
+
+            <!-- Question Navigation System -->
+            <nav class="nav-system">
+                <div class="nav-section">
+                    <div class="nav-section-title">
+                        <span>Part One: True / False</span>
+                        <span class="badge">1 pt each</span>
+                    </div>
+                    <div class="question-grid" id="grid-part-one">
+                        <!-- Questions 1-25 injected here -->
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">
+                        <span>Part Two: Multiple Choice</span>
+                        <span class="badge">3 pts each</span>
+                    </div>
+                    <div class="question-grid" id="grid-part-two">
+                        <!-- Questions 26-50 injected here -->
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-full" id="btn-reset">Reset Exam Progress</button>
+            </div>
+        </aside>
+
+        <!-- Main Examination Panel -->
+        <main class="main-panel">
+            <header class="main-header">
+                <div class="section-indicator">
+                    <span class="section-tag" id="current-section-tag">PART ONE</span>
+                    <h1 id="current-question-title">Question 1 of 50</h1>
+                </div>
+                <div class="header-actions">
+                    <span class="points-indicator" id="question-points-badge">1 Point</span>
+                    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle Navigation Sidebar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="quiz-content-wrapper">
+                <!-- Question Details -->
+                <div class="question-card">
+                    <div class="question-text" id="question-text">
+                        <!-- Question content will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Answer Interface -->
+                <div class="answers-container">
+                    <div class="answers-grid" id="options-container">
+                        <!-- Options (T/F or A/B/C/D) injected here -->
+                    </div>
+                </div>
+
+                <!-- Correct/Incorrect & Explanation Panel -->
+                <div class="explanation-panel hidden" id="explanation-panel">
+                    <div class="feedback-banner" id="feedback-banner">
+                        <span class="feedback-icon" id="feedback-icon"></span>
+                        <span class="feedback-text" id="feedback-message"></span>
+                    </div>
+                    <div class="explanation-card">
+                        <h3>Detailed Explanation</h3>
+                        <div class="explanation-content" id="explanation-text">
+                            <!-- Explanation text goes here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Controls -->
+            <footer class="quiz-footer">
+                <button class="btn btn-secondary" id="btn-prev" disabled>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Previous
+                </button>
+                <button class="btn btn-primary" id="btn-next">
+                    Next
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </footer>
+        </main>
+
+        <!-- Final Results Overlay -->
+        <div class="results-overlay hidden" id="results-overlay">
+            <div class="results-modal">
+                <div class="results-header">
+                    <h2>Exam Completed!</h2>
+                    <p>Here is your performance breakdown</p>
+                </div>
+                
+                <div class="results-summary">
+                    <div class="circular-progress-container">
+                        <svg class="progress-ring" width="160" height="160">
+                            <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                            <circle class="progress-ring-fill" id="results-ring-fill" stroke="var(--color-primary)" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"/>
+                        </svg>
+                        <div class="progress-ring-text">
+                            <span class="percentage" id="results-percent">0%</span>
+                            <span class="label" id="results-score-fraction">0 / 100 pts</span>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-title">Part One Score (T/F)</span>
+                            <span class="metric-val" id="results-part1">0 / 25</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Part Two Score (MC)</span>
+                            <span class="metric-val" id="results-part2">0 / 75</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Correct Answers</span>
+                            <span class="metric-val text-success" id="results-correct-count">0 / 50</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Incorrect Answers</span>
+                            <span class="metric-val text-error" id="results-incorrect-count">0 / 50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-secondary" id="btn-review-exam">Review My Answers</button>
+                    <button class="btn btn-primary" id="btn-restart-exam">Retake Examination</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
